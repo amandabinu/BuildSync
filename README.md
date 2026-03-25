@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BuildSync — Construction Workflow Reliability Platform
+
+A premium, production-quality frontend portfolio project that simulates how construction data (invoices, vendors, projects, purchase orders) flows between a field operations system and an accounting/ERP system. Built as a Product Analyst showcase.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS v4
+- **UI Library:** shadcn/ui
+- **Icons:** Lucide React
+- **Animations:** Framer Motion
+- **Charts:** Recharts
+
+## Pages
+
+| Route | Description |
+|---|---|
+| `/` | Premium landing page with hero, dashboard preview, and feature cards |
+| `/dashboard` | Full interactive dashboard with 4 tabbed sections |
+
+## Dashboard Sections
+
+1. **Sync Records** — Searchable, filterable, sortable data table with click-to-inspect detail panel (overview, mapping, validation, timeline, analyst notes)
+2. **Failure Insights** — Bar chart + ranked list of failure categories with severity badges
+3. **Recommendations** — Product improvement cards with impact/category/owner
+4. **Case Study** — Portfolio-style section (problem, workflow, edge cases, metrics)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/
+│   ├── layout.tsx               # Root layout (light theme)
+│   ├── page.tsx                 # Landing page
+│   ├── globals.css              # Global styles
+│   └── dashboard/page.tsx       # Dashboard page
+├── components/
+│   ├── ui/                      # shadcn/ui primitives
+│   └── dashboard/
+│       ├── motion-wrappers.tsx   # Framer Motion components
+│       ├── metrics-grid.tsx      # Summary metric cards
+│       ├── sync-table.tsx        # Sync records data table
+│       ├── record-detail-panel.tsx # Record detail drawer
+│       ├── failure-insights.tsx  # Failure analytics + charts
+│       ├── recommendations.tsx   # Product recommendations
+│       └── case-study.tsx        # Case study section
+└── lib/
+    ├── utils.ts                 # Utility functions
+    └── mock-data.ts             # All mock data (isolated)
+```

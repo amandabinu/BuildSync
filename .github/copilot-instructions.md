@@ -1,0 +1,9 @@
+- BuildSync is a Next.js 16 (App Router) project using TypeScript, Tailwind CSS v4, shadcn/ui, Lucide React, Framer Motion, and Recharts.
+- Mid-tone slate theme with slate-50→slate-100 gradient background, white/80 cards with slate-200/70 borders and shadow-sm/shadow-lg.
+- Color accents: Emerald for success, Red for failures, Amber for pending, Blue for retrying.
+- All mock data is isolated in `src/lib/mock-data.ts` for easy editing.
+- Dashboard components live in `src/components/dashboard/`.
+- shadcn/ui primitives live in `src/components/ui/`.
+- Do NOT use the word "Agave" anywhere in the UI — the tool is vendor-neutral.
+- No backend exists — this is a frontend-only showcase.
+- All components must be fully responsive (mobile-first with sm/md/lg breakpoints).
